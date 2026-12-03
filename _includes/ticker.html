@@ -1,0 +1,9 @@
+{% assign items = site.data.ticker | slice: 0, 5 %}
+<div class="ticker">
+  <div class="ticker__head"><span class="ticker__dot"></span>Live status</div>
+  <ul class="ticker__list">
+    {% for item in items %}
+    <li><span class="ticker__date">{{ item.date | date: "%d.%m." }}</span>{{ item.text }}</li>
+    {% endfor %}
+  </ul>
+</div>
