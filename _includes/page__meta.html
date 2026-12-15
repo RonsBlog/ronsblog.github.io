@@ -1,0 +1,21 @@
+{% assign document = post | default: page %}
+{% if document.read_time or document.week %}
+  <p class="page__meta">
+    {% if document.week %}
+      <span class="page__meta-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> {{ document.week }}</span>
+    {% endif %}
+    {% if document.week and document.read_time %}<span class="page__meta-sep"></span>{% endif %}
+    {% if document.read_time %}
+      {% assign words_per_minute = document.words_per_minute | default: site.words_per_minute | default: 200 %}
+      {% assign words = document.content | strip_html | number_of_words %}
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        {% if words < words_per_minute %}
+          {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+        {% else %}
+          {{ words | divided_by: words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+        {% endif %}
+      </span>
+    {% endif %}
+  </p>
+{% endif %}
