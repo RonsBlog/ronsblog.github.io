@@ -58,7 +58,8 @@ plugins:
 author:
   name   : "Aaron's Travel Blog"
   avatar : "/assets/images/bio-photo1.jpeg"
-  bio    : "Welcome to the travel blog. From boarding the sail boat in Barcelona to the distant shores of Latin America and beyond you may read along to find out where the wind has brought me."
+  bio    : "Welcome to the travel blog. From boarding the first sail boat in Barcelona to the shores of Latin America and beyond you may here read along and find out where the wind has brought me. 
+    Currently aboard the Lola, which may be tracked in passage [here](https://www.vesselfinder.com/?mmsi=232063136)."
 
 footer:
   links:
