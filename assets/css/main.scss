@@ -36,7 +36,7 @@
   border-radius: 50%;
   object-fit: cover;
   shape-outside: circle(50%);
-  shape-margin: 4px;        /* distance between circle and text (was 12px) */
+  shape-margin: 10px;        /* distance between circle and text (was 12px) */
 }
 
 /* Bio text: shorter lines let the text follow the curve more closely */
