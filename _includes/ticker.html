@@ -1,6 +1,10 @@
-{% assign items = site.data.ticker | slice: 0, 5 %}
+{% assign live_items = site.data.ticker | where: "live", true %}
+{% assign items = live_items | slice: 0, 5 %}
 <div class="ticker">
-  <div class="ticker__head"><span class="ticker__dot"></span>Live status</div>
+  <div class="ticker__head">
+    <span class="ticker__dot"></span>Live status
+    <a class="ticker__history" href="{{ '/history/' | relative_url }}">[history]</a>
+  </div>
   <ul class="ticker__list">
     {% for item in items %}
     <li><span class="ticker__date">{{ item.date | date: "%d.%m." }}</span>{{ item.text }}</li>
