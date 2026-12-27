@@ -6,6 +6,12 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
+
+/* ==========================================================
+   SIDEBAR / AUTHOR BOX
+   ========================================================== */
+
+/* Hide the "Follow" button in the sidebar */
 .author__urls-wrapper button {
   display: none;
 }
@@ -20,37 +26,60 @@
   padding: 0 !important;
 }
 
-/* Float the image itself; text wraps around it */
+/* Bio photo: round, floated left, and the text hugs the circle */
 .author__avatar img {
   float: left;
-  width: 100px;
-  max-width: 100px;
-  height: auto;
-  margin: 0 16px 8px 0;
+  width: 120px;            /* size of the photo (keep width and height equal) */
+  height: 120px;
+  max-width: none;
+  margin: 0 16px 8px 0;    /* space to the right and below the photo */
+  border-radius: 50%;      /* makes the photo a circle */
+  object-fit: cover;       /* crops instead of stretching */
+  shape-outside: circle(50%);  /* text follows the curve, not the square box */
+  shape-margin: 12px;      /* gap between the circle and the text */
 }
 
+/* Remove the extra gap above the bio text */
 .author__bio {
   margin-top: 0;
 }
 
-/* Clear the float so links sit below the text */
-.author__urls-wrapper {
-  clear: both;
-}
-
+/* Make links in the bio visible: underlined, bold, colored */
 .author__bio a {
   text-decoration: underline;
   font-weight: bold;
   color: #5bb8f5;
 }
 
-/* Ticker feature*/
+/* Clear the float so the link list sits below the text */
+.author__urls-wrapper {
+  clear: both;
+}
+
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+/* Size of the blog title in the top bar */
+.masthead .site-title {
+  font-size: 2.2em;
+}
+
+
+/* ==========================================================
+   LIVE TICKER (start page)
+   ========================================================== */
+
+/* The box around the whole ticker */
 .ticker {
   border: 1px solid rgba(128,128,128,.4);
   border-radius: 6px;
   padding: .8em 1em;
   margin: 1em 0 1.5em;
 }
+
+/* The "LIVE STATUS" heading line */
 .ticker__head {
   font-weight: bold;
   text-transform: uppercase;
@@ -58,6 +87,8 @@
   letter-spacing: .08em;
   margin-bottom: .4em;
 }
+
+/* The red pulsing dot */
 .ticker__dot {
   display: inline-block;
   width: .6em;
@@ -67,17 +98,23 @@
   margin-right: .5em;
   animation: tickerpulse 1.5s infinite;
 }
+
+/* Animation for the dot: fades in and out */
 @keyframes tickerpulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* The list of status updates: no bullets */
 .ticker__list { list-style: none; margin: 0; padding: 0; }
+
+/* Older updates: smaller and faded */
 .ticker__list li { margin: 0 0 .3em; opacity: .7; font-size: .9em; }
+
+/* Newest update: big and bold */
 .ticker__list li:first-child { opacity: 1; font-size: 1.15em; font-weight: bold; }
+
+/* The date in front of each update */
 .ticker__date { margin-right: .5em; opacity: .7; }
 
-
-.masthead .site-title {
-  font-size: 2.2em;
-}
-
+/* The [history] link, pushed to the right of the heading */
 .ticker__history {
   float: right;
   font-weight: normal;
@@ -85,32 +122,14 @@
   letter-spacing: 0;
 }
 
+
+/* ==========================================================
+   HISTORY PAGE
+   ========================================================== */
+
+/* List of all past ticker entries: no bullets */
 .ticker-history {
   list-style: none;
   padding-left: 0;
   margin-left: 0;
-}
-
-.author__avatar {
-  float: left;
-  display: block;
-  width: 120px;
-  height: 120px;
-  margin: 0 8px 4px 0;
-  shape-outside: circle(50%);
-  shape-margin: 12px;
-}
-.author__avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  border-radius: 50%;
-}
-.author__content {
-  display: block;
-}
-.author__urls-wrapper {
-  clear: both;
 }
