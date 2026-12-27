@@ -1,12 +1,27 @@
 - date: 2026-12-26
   text: "Start Atlantic Crossing"
+  live: true
 - date: 2026-12-23
   text: "Aboard the Lola"
+  live: true
 - date: 2026-12-03
-  text: "Looking for new boat"
+  text: "Looking for new boat on Lanzarote"
+  live: false
 - date: 2026-11-26
   text: "Living in cave on Lancarote"
+  live: false
 - date: 2026-11-24
-  text: "Kicked off Sea Star"
+  text: "Left Sea Star"
+  live: true
+- date: 2026-11-17
+  text: "Stop in Gibtaltar"
+  live: false
+- date: 2026-11-09
+  text: "Boarded Sea Star in Barcelona"
+  live: false
+- date: 2026-11-03
+  text: "In Toulouse"
+  live: false
 - date: 2026-11-02
   text: "Left Home"
+  live: true
