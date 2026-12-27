@@ -26,22 +26,33 @@
   padding: 0 !important;
 }
 
-/* Bio photo: round, floated left, and the text hugs the circle */
+/* Bio photo: round, floated left, text hugs the circle */
 .author__avatar img {
   float: left;
-  width: 120px;            /* size of the photo (keep width and height equal) */
+  width: 120px;
   height: 120px;
   max-width: none;
-  margin: 0 16px 8px 0;    /* space to the right and below the photo */
-  border-radius: 50%;      /* makes the photo a circle */
-  object-fit: cover;       /* crops instead of stretching */
-  shape-outside: circle(50%);  /* text follows the curve, not the square box */
-  shape-margin: 12px;      /* gap between the circle and the text */
+  margin: 0 4px 0 0;        /* smaller gap to the right, none below */
+  border-radius: 50%;
+  object-fit: cover;
+  shape-outside: circle(50%);
+  shape-margin: 4px;        /* distance between circle and text (was 12px) */
 }
 
+/* Bio text: shorter lines let the text follow the curve more closely */
 /* Remove the extra gap above the bio text */
 .author__bio {
   margin-top: 0;
+  line-height: 1.3;         /* tighter line boxes hug the curve better */
+  text-align: left;
+  hyphens: auto;            /* breaks long words so lines fill the gap */
+}
+
+/* Heading above the bio: less spacing so the bio starts higher */
+.author__content h3,
+.author__content h1 {
+  margin: 0 0 4px 0;
+  line-height: 1.2;
 }
 
 /* Make links in the bio visible: underlined, bold, colored */
